@@ -1,0 +1,37 @@
+\set QUIET 1
+
+-- History settings
+\set HISTFILE ~/.psql_history- :DBNAME
+\set HISTSIZE 100000
+-- 'ignoreboth' ignores both lines starting with a space and duplicates
+\set HISTCONTROL ignoreboth
+
+-- Auto-complete in UPPERCASE
+\set COMP_KEYWORD_CASE upper
+
+-- Output layout
+\pset null '¤'
+\pset border 2
+\pset linestyle unicode
+\pset pager on
+\setenv PAGER 'pspg -bX --vertical-cursor'
+-- Customize prompts
+\set PROMPT1 '%[%033[1m%][%/] # '
+\set PROMPT2 '... # '
+-- Verbose errors
+\set VERBOSITY verbose
+-- -- Use best available output format
+-- \x auto
+-- Because of fancy pager, never use \x
+\x off
+
+-- Wraps all commands issued interactively in SAVEPOINTs so we can try again
+-- without having to restart the transaction
+\set ON_ERROR_ROLLBACK interactive
+
+set search_path to public, app_public, app_hidden, app_private, graphile_worker, graphile_migrate, app_jobs, app_utils, graphile_worker;
+
+-- Show how long each query takes to execute
+\timing
+
+\unset QUIET
